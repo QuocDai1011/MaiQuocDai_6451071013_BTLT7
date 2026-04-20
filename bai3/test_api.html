@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+        .loading {
+            color: blue;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test API POST Request</h1>
+    <button onclick="testAPI()">TEST API</button>
+    <div id="result">Chưa test...</div>
+
+    <script>
+        async function testAPI() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.className = 'loading';
+            resultDiv.textContent = 'Đang gọi API...';
+
+            try {
+                const url = 'https://69e1cb2db1cb62b9f3173d84.mockapi.io/api/blt7/posts';
+                
+                const data = {
+                    name: 'Test ' + Date.now(),
+                    content: 'Test content from browser',
+                    createdAt: Math.floor(Date.now() / 1000)
+                };
+
+                console.log('Calling:', url);
+                console.log('Data:', data);
+
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const responseData = await response.json();
+
+                console.log('Status:', response.status);
+                console.log('Response:', responseData);
+
+                if (response.ok) {
+                    resultDiv.className = 'success';
+                    resultDiv.textContent = '✅ SUCCESS!\n\n' +
+                        'Status: ' + response.status + '\n' +
+                        'Response:\n' + JSON.stringify(responseData, null, 2);
+                } else {
+                    resultDiv.className = 'error';
+                    resultDiv.textContent = '❌ FAILED!\n\n' +
+                        'Status: ' + response.status + '\n' +
+                        'Response:\n' + JSON.stringify(responseData, null, 2);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                resultDiv.className = 'error';
+                resultDiv.textContent = '❌ ERROR:\n\n' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
